@@ -1,33 +1,24 @@
-GEM
-  remote: https://rubygems.org/
+PATH
+  remote: vendor_gems/extras
   specs:
-    RedCloth (4.3.2)
-    addressable (2.7.0)
-      public_suffix (>= 2.0.2, < 5.0)
-    aws-eventstream (1.1.1)
-    aws-sdk (2.11.632)
-      aws-sdk-resources (= 2.11.632)
-    aws-sdk-core (2.11.632)
-      aws-sigv4 (~> 1.0)
-      jmespath (~> 1.0)
-    aws-sdk-resources (2.11.632)
-      aws-sdk-core (= 2.11.632)
-    aws-sigv4 (1.2.3)
-      aws-eventstream (~> 1, >= 1.0.2)
-    coderay (0.9.7)
-    colorator (1.1.0)
-    colored (1.2)
-    concurrent-ruby (1.1.8)
-    configure-s3-website (2.3.0)
-      aws-sdk (~> 2)
-      deep_merge (~> 1.0.0)
-    deep_merge (1.0.1)
-    dotenv (1.0.2)
     extras (0.3.0)
       forwardable-extended (~> 2.5)
-    fastimage (2.2.3)
-    ffi (1.15.0)
-    forwardable-extended (2.6.0)
+
+PATH
+  remote: vendor_gems/jekyll-assets
+  specs:
+    jekyll-assets (2.4.0)
+      concurrent-ruby (~> 1.0)
+      extras (~> 0.2)
+      fastimage (~> 2.0, >= 1.8)
+      jekyll (~> 3.1, >= 3.0)
+      pathutil (>= 0.8)
+      rack (~> 1.6)
+      sprockets (~> 3.3, < 3.8)
+
+PATH
+  remote: vendor_gems/jekyll
+  specs:
     jekyll (3.3.1)
       addressable (~> 2.4)
       colorator (~> 1.0)
@@ -39,16 +30,49 @@ GEM
       pathutil (~> 0.9)
       rouge (~> 1.7)
       safe_yaml (~> 1.0)
+
+PATH
+  remote: vendor_gems/liquid
+  specs:
+    liquid (3.0.6)
+
+PATH
+  remote: vendor_gems/pathutil
+  specs:
+    pathutil (0.16.2)
+      forwardable-extended (~> 2.6)
+
+GEM
+  remote: https://rubygems.org/
+  specs:
+    RedCloth (4.3.2)
+    addressable (2.9.0)
+      public_suffix (>= 2.0.2, < 8.0)
+    aws-eventstream (1.1.1)
+    aws-sdk (2.11.632)
+      aws-sdk-resources (= 2.11.632)
+    aws-sdk-core (2.11.632)
+      aws-sigv4 (~> 1.0)
+      jmespath (~> 1.0)
+    aws-sdk-resources (2.11.632)
+      aws-sdk-core (= 2.11.632)
+    aws-sigv4 (1.2.3)
+      aws-eventstream (~> 1, >= 1.0.2)
+    base64 (0.3.0)
+    coderay (0.9.7)
+    colorator (1.1.0)
+    colored (1.2)
+    concurrent-ruby (1.3.7)
+    configure-s3-website (2.3.0)
+      aws-sdk (~> 2)
+      deep_merge (~> 1.0.0)
+    deep_merge (1.0.1)
+    dotenv (1.0.2)
+    fastimage (2.4.1)
+    ffi (1.17.4-x86_64-linux-gnu)
+    forwardable-extended (2.6.0)
     jekyll-archives (2.1.1)
       jekyll (>= 2.4)
-    jekyll-assets (2.4.0)
-      concurrent-ruby (~> 1.0)
-      extras (~> 0.2)
-      fastimage (~> 2.0, >= 1.8)
-      jekyll (~> 3.1, >= 3.0)
-      pathutil (>= 0.8)
-      rack (~> 1.6)
-      sprockets (~> 3.3, < 3.8)
     jekyll-feed (0.11.0)
       jekyll (~> 3.3)
     jekyll-sass-converter (1.5.2)
@@ -60,18 +84,18 @@ GEM
     jmespath (1.4.0)
     kramdown (1.17.0)
     lesstile (1.1.0)
-    liquid (3.0.6)
-    listen (3.5.1)
+    listen (3.10.0)
+      logger
       rb-fsevent (~> 0.10, >= 0.10.3)
       rb-inotify (~> 0.9, >= 0.9.10)
+    logger (1.7.0)
     mercenary (0.3.6)
-    pathutil (0.16.2)
-      forwardable-extended (~> 2.6)
-    public_suffix (4.0.6)
+    public_suffix (7.0.5)
     rack (1.6.13)
-    rb-fsevent (0.10.4)
-    rb-inotify (0.10.1)
+    rb-fsevent (0.11.2)
+    rb-inotify (0.11.1)
       ffi (~> 1.0)
+    rexml (3.4.4)
     rouge (1.11.1)
     s3_website (3.4.0)
       colored (= 1.2)
@@ -84,10 +108,12 @@ GEM
     sass-listen (4.0.0)
       rb-fsevent (~> 0.9, >= 0.9.4)
       rb-inotify (~> 0.9, >= 0.9.7)
-    sprockets (3.7.2)
+    sprockets (3.7.5)
+      base64
       concurrent-ruby (~> 1.0)
       rack (> 1, < 3)
     thor (0.20.3)
+    webrick (1.9.2)
 
 PLATFORMS
   x86_64-linux
@@ -95,16 +121,21 @@ PLATFORMS
 DEPENDENCIES
   RedCloth
   coderay (= 0.9.7)
-  jekyll (= 3.3.1)
+  extras!
+  jekyll (= 3.3.1)!
   jekyll-archives
-  jekyll-assets
+  jekyll-assets!
   jekyll-feed (~> 0.6)
   jekyll-textile-converter
   lesstile
+  liquid!
+  pathutil!
+  rexml
   s3_website
+  webrick
 
 RUBY VERSION
-   ruby 2.7.2p137
+   ruby 3.3.8p144
 
 BUNDLED WITH
    2.2.15

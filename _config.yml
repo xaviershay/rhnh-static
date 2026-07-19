@@ -34,3 +34,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - bin
+  - vendor
+  - vendor_gems
