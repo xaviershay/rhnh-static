@@ -1,13 +1,64 @@
-#!/bin/bash
+#!/usr/bin/env ruby
 
-set -xe
+require "open3"
+require "zlib"
 
-# https://github.com/laurilehmijoki/s3_website/issues/253
-# bundle exec s3_website cfg apply
+bucket = "rhnh.net"
+cloudfront_id = "EXUTO1YBFFL8P"
+staging = "_site"
 
-# bundle exec s3_website push
+GZIP_EXTS = %w(
+  .html
+  .css
+  .md
+)
 
-# Weird workaround from
-# https://github.com/laurilehmijoki/s3_website/issues/323#issuecomment-486478591
-# env $(cat .env | xargs) java -cp $(bundle show s3_website)/*.jar s3.website.Push
-PATH=/usr/lib/jvm/java-8-openjdk-amd64/bin/:$PATH s3_website push
+def run(command)
+  Open3.popen2e(command) do |stdin, stdout_and_stderr, wait_thr|
+    stdout_and_stderr.each_line do |line|
+      puts line
+    end
+
+    exit_status = wait_thr.value
+    unless exit_status.success?
+      abort "Command failed with exit status #{exit_status.exitstatus}"
+    end
+  end
+end
+
+def gzip_in_place(path)
+  data = File.read(path)
+  Zlib::GzipWriter.open(path) do |f|
+    f.write(data)
+  end
+end
+
+puts "bundle exec jekyll build"
+run("bundle exec jekyll build")
+
+# S3 serves whatever bytes are on disk, so files need to already be
+# gzip-compressed before upload; the sync below just tells S3 to advertise
+# that encoding via headers.
+Dir.glob("#{staging}/**/*").each do |path|
+  next unless File.file?(path)
+  gzip_in_place(path) if GZIP_EXTS.include?(File.extname(path))
+end
+
+# Files will only be uploaded if they have a different size. _Technically_ a
+# different file of the same size could fail to be uploaded, but this seems
+# unlikely to occur, particularly with gzip compression.
+
+cmds = []
+
+params = GZIP_EXTS.map {|x| "--include \"*#{x}\"" }.join(" ")
+cmds << "aws s3 sync %s s3://%s/ --size-only --content-encoding gzip --exclude \"*\" #{params}" % [staging, bucket]
+
+params = GZIP_EXTS.map {|x| "--exclude \"*#{x}\"" }.join(" ")
+cmds << "aws s3 sync %s s3://%s/ --size-only #{params}" % [staging, bucket]
+
+cmds << "aws cloudfront create-invalidation --distribution-id %s --paths \"/*\"" % [cloudfront_id]
+
+cmds.each do |cmd|
+  puts cmd
+  run(cmd)
+end
