@@ -1,5 +1,5 @@
 source "https://rubygems.org"
-ruby '3.3.8'
+ruby '~> 3.3.14'
 
 gem "jekyll", "3.3.1", path: "vendor_gems/jekyll"
 gem "rexml"
