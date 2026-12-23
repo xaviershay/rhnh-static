@@ -601,8 +601,27 @@ ol.CodeRay li { white-space: pre }
     position: static;
     box-sizing: border-box;
     width: 100%;
-    border-left: solid 6px black;
+    border: solid 2px black;
     margin-top: 10px;
+
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: 10px;
+    row-gap: 5px;
+  }
+
+  #navigation h2, #navigation ul
+  {
+    margin: 0;
+  }
+
+  #navigation ul
+  {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    padding-left: 0;
   }
 
   #footer
