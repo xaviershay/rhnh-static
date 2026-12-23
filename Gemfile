@@ -1,5 +1,5 @@
 source "https://rubygems.org"
-ruby '~> 3.3.14'
+ruby '~> 4.0.10'
 
 gem "jekyll", "3.3.1", path: "vendor_gems/jekyll"
 gem "rexml"
@@ -29,3 +29,5 @@ group :jekyll_plugins do
    gem "jekyll-assets", path: "vendor_gems/jekyll-assets"
    gem "jekyll-archives"
 end
+gem 'bigdecimal'
+gem 'csv'
