@@ -9,9 +9,6 @@ url: "https://rhnh.net" # the base hostname & protocol for your site, e.g. http:
 timezone: "Etc/UTC"
 permalink: "/:year/:month/:day/:title/"
 
-assets:
-  digest: true
-
 jekyll-archives:
   enabled:
     - tags
@@ -27,10 +24,11 @@ kramdown:
 markdown: kramdown
 gems:
   - jekyll-feed
-  - jekyll-assets
   - jekyll-archives
 
 exclude:
   - Gemfile
   - Gemfile.lock
   - bin
+  - vendor
+  - vendor_gems
