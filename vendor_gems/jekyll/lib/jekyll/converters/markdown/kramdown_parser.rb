@@ -15,7 +15,7 @@ module Jekyll
         }.freeze
 
         def initialize(config)
-          Jekyll::External.require_with_graceful_fail "kramdown"
+          Jekyll::External.require_with_graceful_fail %w(kramdown kramdown-parser-gfm)
           @main_fallback_highlighter = config["highlighter"] || "rouge"
           @config = config["kramdown"] || {}
           @highlighter = nil
