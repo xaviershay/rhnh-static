@@ -11,7 +11,9 @@ gem "pathutil", path: "vendor_gems/pathutil"
 
 gem "lesstile"
 gem "coderay", "0.9.7"
-gem "RedCloth"
+gem "RedCloth", ">= 4.3.3"
+gem "kramdown", ">= 2.3.1"
+gem "kramdown-parser-gfm"
 gem "s3_website"
 
 # If you have any plugins, put them here!

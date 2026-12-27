@@ -28,7 +28,7 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency(%q<colorator>.freeze, ["~> 1.0".freeze])
   s.add_runtime_dependency(%q<jekyll-sass-converter>.freeze, ["~> 1.0".freeze])
   s.add_runtime_dependency(%q<jekyll-watch>.freeze, ["~> 1.1".freeze])
-  s.add_runtime_dependency(%q<kramdown>.freeze, ["~> 1.14".freeze])
+  s.add_runtime_dependency(%q<kramdown>.freeze, [">= 1.14".freeze, "< 3".freeze])
   s.add_runtime_dependency(%q<liquid>.freeze, ["~> 4.0".freeze])
   s.add_runtime_dependency(%q<mercenary>.freeze, ["~> 0.3.3".freeze])
   s.add_runtime_dependency(%q<pathutil>.freeze, ["~> 0.9".freeze])
